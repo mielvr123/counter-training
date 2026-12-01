@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stay Calm at the Counter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<style>
+:root {
+  --bg: #F4FAF2; --bg2: #E4F5DF; --surface: #FFFFFF; --ink: #111827; --muted: #4B5563;
+  --line: #CDEBC6; --teal: #127D6B; --teal-ink: #0E5E51; --lime: #ACEF00; --pill: #DAF4D6;
+  --calm: #127D6B; --tense: #D98A00; --angry: #C2410C; --warn-bg: #FFF1DC; --warn-ink: #8A4B00;
+  --font: "Inter Tight", "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; font-family: var(--font); color: var(--ink); background: linear-gradient(160deg, #FFFFFF 0%, var(--bg) 55%, var(--bg2) 100%); background-color: var(--bg); font-size: 16px; line-height: 1.45; }
+.wrap { max-width: 720px; margin: 0 auto; padding-block: max(20px, env(safe-area-inset-top, 0px)) 40px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
+body.big .wrap { max-width: 1180px; font-size: 1.3rem; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-weight: 700; letter-spacing: .08em; font-size: .78rem; text-transform: uppercase; }
+.tag { background: var(--pill); color: var(--teal-ink); font-weight: 700; font-size: .78rem; padding: 4px 12px; border-radius: 999px; }
+h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.08; text-wrap: balance; }
+h1 span { display: block; font-weight: 400; }
+body.big h1 { font-size: 3.2rem; }
+.lead { margin: 0; color: var(--muted); max-width: 60ch; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.citizen { display: flex; gap: 14px; align-items: flex-start; }
+.avatar { flex: 0 0 auto; width: 52px; height: 52px; border-radius: 50%; background: var(--teal); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; }
+body.big .avatar { width: 76px; height: 76px; font-size: 1.5rem; }
+.who { font-weight: 700; }
+.about { color: var(--muted); font-size: .88em; }
+.say { margin: 8px 0 0; font-size: 1.15em; font-weight: 500; }
+.meter { display: flex; flex-direction: column; gap: 6px; }
+.meter-head { display: flex; justify-content: space-between; font-size: .85em; color: var(--muted); font-weight: 600; }
+.bar { height: 14px; border-radius: 999px; background: var(--pill); overflow: hidden; }
+body.big .bar { height: 22px; }
+.fill { height: 100%; border-radius: 999px; transition: width .6s ease, background-color .6s ease; }
+.step-label { font-size: .85em; color: var(--muted); font-weight: 600; }
+.stage { display: flex; flex-direction: column; gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: flex-start; text-align: left; width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 14px; cursor: pointer; }
+.opt:hover { border-color: var(--teal); }
+.opt:focus-visible, .btn:focus-visible { outline: 3px solid var(--lime); outline-offset: 2px; }
+.opt .key { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #FFFFFF; display: grid; place-items: center; font-weight: 700; }
+body.big .opt .key { width: 48px; height: 48px; font-size: 1.3rem; }
+.opt[disabled] { cursor: default; opacity: .45; }
+.opt.chosen { opacity: 1; border-color: var(--teal); background: var(--pill); }
+.tip { margin: 0; padding: 10px 14px; border-radius: 12px; background: var(--pill); color: var(--teal-ink); font-weight: 600; font-size: .92em; }
+.tip.warn { background: var(--warn-bg); color: var(--warn-ink); }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 700; border: 0; border-radius: 999px; padding: 12px 22px; cursor: pointer; background: var(--ink); color: #FFFFFF; }
+.btn.light { background: var(--surface); color: var(--ink); border: 2px solid var(--line); }
+.vote { align-self: flex-start; background: var(--lime); color: var(--ink); font-weight: 700; padding: 6px 14px; border-radius: 999px; font-size: .85em; }
+.leaps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.leap { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: .78em; color: var(--muted); }
+.leap b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 1.1rem; background: var(--pill); color: var(--teal-ink); }
+.leap.got b { background: var(--teal); color: #FFFFFF; }
+.leap.got { color: var(--ink); font-weight: 600; }
+.verdict { margin: 0; font-size: 2.2em; font-weight: 800; line-height: 1.1; }
+.verdict.pass { color: var(--calm); }
+.verdict.fail { color: var(--angry); }
+.review { display: flex; flex-direction: column; gap: 10px; }
+.review-item { border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.review-item .mark { font-weight: 700; }
+.review-item .mark.ok { color: var(--calm); }
+.review-item .mark.no { color: var(--angry); }
+.small { font-size: .82em; color: var(--muted); margin: 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="brand">City of Ghent · Service desk training</span>
+    <span class="tag" id="tag">Test · Fictional case</span>
+  </div>
+  <h1>Stay calm <span>at the counter</span></h1>
+  <p class="lead" id="lead"></p>
+  <div class="card citizen">
+    <div class="avatar" id="avatar"></div>
+    <div style="min-width:0">
+      <div class="who" id="who"></div>
+      <div class="about" id="about"></div>
+      <p class="say" id="say"></p>
+    </div>
+  </div>
+  <div class="card meter">
+    <div class="meter-head"><span>How upset is the citizen?</span><span id="meterval"></span></div>
+    <div class="bar"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="stage" id="stage"></div>
+  <p class="small">Based on LEAPS from Verbal Judo (Thompson &amp; Jenkins, 1993). Group 19, HRM in Public Organisations, Ghent University.</p>
+</div>
+
+<script>
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe1e8yFANZNUiNFIiFVdT6lNGikoCdM5qB39vwam7K2ZzOA2w/formResponse";
+const ENTRY = { result: "entry.26943928", mistakes: "entry.1945685818", moments: ["entry.738332898", "entry.1139059119", "entry.1372657084", "entry.1477222386", "entry.1318608810", "entry.411851063"] };
+
+const PRACTICE = {
+  tag: "Practice · Fictional case",
+  lead: "Practise together. For each moment, the room votes on what the employee says. The majority decides.",
+  name: "Lies De Smet", initials: "LD", about: "Resident, came for a residential parking permit", start: 80,
+  steps: [
+    { say: "I waited forty minutes, and now you tell me my parking permit is refused? This is ridiculous!",
+      options: [
+        { t: "\"Madam, the rules are the same for everyone.\"", d: 15, r: "\"So now it's my fault? Unbelievable.\"", tip: "You defended the rule before she felt heard. That is the most common mistake.", warn: true },
+        { t: "Let her finish. Then: \"Forty minutes is a long wait to hear that. Tell me what happened.\"", d: -25, r: "\"Well... I start a new job on Monday, and I need my car to get there.\"", tip: "Listen, Empathize and Ask in one move. She starts to explain instead of shouting.", got: ["L", "E", "A"] },
+        { t: "\"Don't worry, I'll just approve it anyway.\"", d: -10, r: "\"Really? Then why was it refused in the first place?\"", tip: "She calms down for a moment, but you promised something you cannot do. That comes back later.", warn: true }
+      ] },
+    { say: "I start a new job on Monday, and I need my car to get there.",
+      options: [
+        { t: "\"Everybody needs their car, madam.\"", d: 20, r: "\"Do you even listen to what I'm saying?\"", tip: "This sounds like you do not care about her situation.", warn: true },
+        { t: "\"Which document did you forget?\"", d: -5, r: "\"I don't know, that's why I'm asking you!\"", tip: "A fair question, but you skipped checking what she needs. Try paraphrasing first.", warn: true },
+        { t: "\"So the permit has to be ready before Monday, because of your new job. Is that right?\"", d: -20, r: "\"Yes. Exactly that.\"", tip: "Paraphrase. She hears that you understood, and you know the real deadline.", got: ["P"] }
+      ] },
+    { say: "So what happens now?",
+      options: [
+        { t: "\"Send the missing document by email today. I'll mark your file as urgent, and you'll hear from us before Friday.\"", d: -25, r: "\"Okay. Today, by email. Thank you.\"", tip: "Summarize with a clear next step. She leaves with a plan.", got: ["S"] },
+        { t: "\"You can find everything on the website.\"", d: 15, r: "\"I came here so I wouldn't have to search the website.\"", tip: "No next step. She has to start over on her own.", warn: true },
+        { t: "\"I'm afraid I can't do anything for you.\"", d: 25, r: "\"Then I want to speak to your manager.\"", tip: "There was something you could do. Name it.", warn: true }
+      ] }
+  ]
+};
+
+const TEST = {
+  tag: "Test · Fictional case",
+  lead: "Your test. You are the employee at the service desk. Six moments, one answer each. You pass if you make at most one mistake.",
+  name: "Koen Martens", initials: "KM", about: "Father, came about his daughter's school registration", start: 85,
+  steps: [
+    { say: "My daughter got her fourth choice. Her fourth! We live five minutes from her first school. Your system is a lottery, and nobody here cares.",
+      options: [
+        { t: "\"I understand your frustration, sir. Let me explain how the system works, then it will make more sense.\"", label: "Explains the system first", d: 10, r: "\"I don't need an explanation. I need a solution.\"", why: "You named his frustration, but you started explaining before he had finished. He does not feel heard yet." },
+        { t: "Let him finish. Nod, keep eye contact and wait until he has said everything.", label: "Lets him finish (best)", best: true, got: ["L"], d: -15, r: "He takes a breath. \"She cried all evening. All her friends are going to that school.\"", why: "Listen first. An upset citizen needs to get the whole story out before any answer lands." },
+        { t: "\"I'm sorry, sir, but the allocation is done by the system, not by us at the desk.\"", label: "Says the system decides", d: 15, r: "\"Then what are you sitting here for?\"", why: "True, but it sounds like you are pushing the problem away from you." }
+      ] },
+    { say: "She cried all evening. All her friends are going to that school.",
+      options: [
+        { t: "\"I can imagine. Many parents are in the same situation this year.\"", label: "Many parents in the same situation", d: 10, r: "\"I don't care about other parents. This is about my daughter.\"", why: "Meant kindly, but comparing him with others makes his problem smaller." },
+        { t: "\"I'm really sorry. I'll see what I can do to get her into that school after all.\"", label: "Promises to try for the first school", d: -5, r: "\"Good. I'll hold you to that.\"", why: "He calms down for now, but you promised something you cannot deliver. That comes back later." },
+        { t: "\"That is hard, for her and for you. You had counted on that school, together with her friends.\"", label: "Names how hard it is (best)", best: true, got: ["E"], d: -15, r: "\"Yes. Exactly. It just feels so unfair.\"", why: "Empathize. You named what he feels without promising anything." }
+      ] },
+    { say: "So what are you going to do about it?",
+      options: [
+        { t: "\"Before I answer, can I ask what matters most to you? Is it that school itself, or something else?\"", label: "Asks what matters most (best)", best: true, got: ["A"], d: -10, r: "He thinks for a moment.", why: "Ask. You learn what he needs before you offer anything." },
+        { t: "\"There are three options: the waiting list, a complaint, or another school. Which one do you want?\"", label: "Lists three options right away", d: 5, r: "\"I want the school we chose. Not a menu.\"", why: "Correct information, but too early. You do not know yet what he needs, so the options feel like a brush-off." },
+        { t: "\"Unfortunately the allocation cannot be changed anymore.\"", label: "Says nothing can change", d: 15, r: "\"So I wasted my afternoon here.\"", why: "Even if the allocation stays, there are things you can do. Starting with what is impossible closes the conversation." }
+      ] },
+    { say: "Honestly? That she's with her friends, and that she can go by bike on her own. The fourth school is across the city.",
+      options: [
+        { t: "\"The fourth school has a very good reputation, actually.\"", label: "Praises the fourth school", d: 10, r: "\"I didn't ask about its reputation.\"", why: "You are selling instead of listening, and you skip what he just told you." },
+        { t: "\"So what counts for you is a school she can reach by bike, ideally with her friends. Is that right?\"", label: "Paraphrases: by bike, with friends (best)", best: true, got: ["P"], d: -15, r: "\"Yes. That's it.\"", why: "Paraphrase. He hears that you understood, and the goal is now clear for both of you." },
+        { t: "\"Okay. So you want her on the waiting list of the first school.\"", label: "Assumes the waiting list", d: 5, r: "\"I didn't say that. Are you even listening?\"", why: "You filled in the answer for him. Check what he means before you move to a solution." }
+      ] },
+    { say: "Exactly. And if this doesn't get fixed, I'm going to the newspapers.",
+      options: [
+        { t: "\"Threatening me will not help you, sir.\"", label: "Says threats will not help", d: 15, r: "\"I'm not threatening you. I'm telling you.\"", why: "This turns it into a fight between you and him." },
+        { t: "\"That is your right. What I can do today is look at the options that bring her closer to home.\"", label: "His right, back to the options (best)", best: true, d: -10, r: "\"Fine. Show me.\"", why: "You stay calm, you do not get defensive, and you bring the conversation back to what you can do." },
+        { t: "\"Please don't, that would only cause trouble for everyone.\"", label: "Asks him not to go to the press", d: 10, r: "\"Then you'd better fix this.\"", why: "Pleading shows that you feel threatened. It gives him the upper hand and moves away from a solution." }
+      ] },
+    { say: "Fine. What can you do today?",
+      options: [
+        { t: "\"I'll pass your case on to my manager, who will call you back.\"", label: "Passes it on to a manager", d: 10, r: "\"When? This week? Next month?\"", why: "There is no clear next step, and he has to wait without knowing for how long." },
+        { t: "\"I've put her on the waiting list of your first choice. You'll get an email when a place opens up.\"", label: "Waiting list only", d: 0, r: "\"And if no place opens up?\"", why: "A real step, but only one. He leaves without a plan B and without knowing his other options." },
+        { t: "\"Today I put her on the waiting list of your first choice, and she keeps her place at the fourth school in the meantime. Here is a list of schools near you that still have places. If you disagree with the procedure, this form explains how to file a complaint. Is that clear?\"", label: "Full summary with next steps (best)", best: true, got: ["S"], d: -15, r: "\"Yes. Thank you for taking the time.\"", why: "Summarize. He leaves with every option, a clear next step and a check that he understood." }
+      ] }
+  ]
+};
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let mode, data, step, anger, got, picks;
+
+function color(v) { return v <= 35 ? "var(--calm)" : v <= 65 ? "var(--tense)" : "var(--angry)"; }
+function setMeter(v) { $("meterval").textContent = v; $("fill").style.width = v + "%"; $("fill").style.backgroundColor = color(v); }
+function storage(fn) { try { return fn(window.localStorage); } catch (e) { return null; } }
+
+function start() {
+  mode = location.hash === "#practice" ? "practice" : "test";
+  document.body.classList.toggle("big", mode === "practice");
+  data = mode === "practice" ? PRACTICE : TEST;
+  step = 0; anger = data.start; got = new Set(); picks = [];
+  $("tag").textContent = data.tag;
+  $("lead").textContent = data.lead;
+  $("who").textContent = data.name;
+  $("avatar").textContent = data.initials;
+  $("about").textContent = data.about;
+  setMeter(anger);
+  if (mode === "test") intro(); else showStep();
+}
+
+function intro() {
+  $("say").textContent = "“" + data.steps[0].say + "”";
+  const stage = $("stage");
+  stage.replaceChildren();
+  const card = el("div", "card stage");
+  card.append(el("p", null, "Read what the citizen says and pick what you would answer. There is no way back once you choose. Use the five LEAPS steps: listen, empathize, ask, paraphrase, summarize."));
+  const go = el("button", "btn", "Start the test");
+  go.type = "button"; go.id = "start";
+  go.addEventListener("click", showStep);
+  card.append(go);
+  stage.append(card);
+}
+
+function showStep() {
+  const s = data.steps[step];
+  $("say").textContent = "“" + s.say + "”";
+  const stage = $("stage");
+  stage.replaceChildren();
+  stage.append(el("div", "step-label", "Moment " + (step + 1) + " of " + data.steps.length + ": what do you say?"));
+  if (mode === "practice") stage.append(el("span", "vote", "Vote: raise your hand for A, B or C"));
+  s.options.forEach((o, i) => {
+    const b = el("button", "opt");
+    b.type = "button"; b.id = "opt-" + step + "-" + i;
+    b.append(el("span", "key", "ABC"[i]), el("span", null, o.t));
+    b.addEventListener("click", () => choose(o, b));
+    stage.append(b);
+  });
+}
+
+function choose(o, btn) {
+  document.querySelectorAll(".opt").forEach((b) => { b.disabled = true; });
+  btn.classList.add("chosen");
+  anger = Math.max(0, Math.min(100, anger + o.d));
+  setMeter(anger);
+  (o.got || []).forEach((g) => got.add(g));
+  picks.push(o);
+  $("say").textContent = o.r;
+  const box = el("div", "card stage");
+  if (mode === "practice") box.append(el("p", "tip" + (o.warn ? " warn" : ""), o.tip));
+  const last = step === data.steps.length - 1;
+  const next = el("button", "btn", last ? "See how it ends" : "Next moment");
+  next.type = "button"; next.id = "next-" + step;
+  next.addEventListener("click", () => { if (last) finish(); else { step++; showStep(); } });
+  box.append(next);
+  $("stage").append(box);
+  next.focus();
+}
+
+function leapsGrid() {
+  const grid = el("div", "leaps");
+  [["L", "Listen"], ["E", "Empathize"], ["A", "Ask"], ["P", "Paraphrase"], ["S", "Summarize"]].forEach(([k, w]) => {
+    const c = el("div", "leap" + (got.has(k) ? " got" : ""));
+    c.append(el("b", null, k), el("span", null, w));
+    grid.append(c);
+  });
+  return grid;
+}
+
+function submit(passed, mistakes) {
+  if (storage((s) => s.getItem("counter-test-sent")) === "1") return "already";
+  const body = new URLSearchParams();
+  body.append(ENTRY.result, passed ? "Passed" : "Not passed");
+  body.append(ENTRY.mistakes, String(mistakes));
+  picks.forEach((p, i) => body.append(ENTRY.moments[i], p.label));
+  fetch(FORM_URL, { method: "POST", mode: "no-cors", body }).catch(() => {});
+  storage((s) => s.setItem("counter-test-sent", "1"));
+  return "sent";
+}
+
+function finish() {
+  const stage = $("stage");
+  stage.replaceChildren();
+  const card = el("div", "card stage");
+  if (mode === "practice") {
+    const end = anger <= 35 ? "She leaves calm and knows exactly what to do next." : anger <= 65 ? "She leaves with a plan, but she is still annoyed." : "She asks for your manager and wants to file a complaint.";
+    $("say").textContent = end;
+    card.append(el("div", "step-label", "LEAPS steps the room used (" + got.size + " of 5)"), leapsGrid());
+    card.append(el("p", "small", "Now it's your turn: scan the QR code on the slide and take the test."));
+    const again = el("button", "btn light", "Play again");
+    again.type = "button"; again.id = "again";
+    again.addEventListener("click", start);
+    card.append(again);
+    stage.append(card);
+    return;
+  }
+  const mistakes = picks.filter((p) => !p.best).length;
+  const passed = mistakes <= 1;
+  $("say").textContent = anger <= 35 ? "Koen leaves calm and knows exactly what happens next." : anger <= 65 ? "Koen leaves with a plan, but he is still annoyed." : "Koen asks for your manager and says he will go to the press.";
+  const v = el("p", "verdict " + (passed ? "pass" : "fail"), passed ? "Passed" : "Not passed");
+  card.append(el("div", "step-label", "Your result"), v);
+  card.append(el("p", null, mistakes === 0 ? "No mistakes in six moments." : mistakes === 1 ? "One mistake in six moments." : mistakes + " mistakes in six moments. You needed at most one."));
+  card.append(el("div", "step-label", "LEAPS steps you used"), leapsGrid());
+  const sent = submit(passed, mistakes);
+  card.append(el("p", "small", sent === "sent" ? "Your answers were sent anonymously to the trainers. Keep this screen open." : "This phone already sent a result earlier, so this attempt was not counted. Keep this screen open."));
+  stage.append(card);
+  const review = el("div", "card review");
+  review.append(el("div", "step-label", "Moment by moment"));
+  data.steps.forEach((s, i) => {
+    const p = picks[i];
+    const item = el("div", "review-item");
+    item.append(el("span", "mark " + (p.best ? "ok" : "no"), "Moment " + (i + 1) + ": " + (p.best ? "good choice" : "mistake")));
+    item.append(el("span", null, p.why));
+    if (!p.best) {
+      const best = s.options.find((o) => o.best);
+      item.append(el("span", "small", "Better: " + best.t));
+    }
+    review.append(item);
+  });
+  stage.append(review);
+}
+
+window.addEventListener("hashchange", start);
+start();
+</script>
+</body>
+</html>
